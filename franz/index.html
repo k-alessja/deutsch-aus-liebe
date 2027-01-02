@@ -230,7 +230,7 @@ html:has(.reader[open]),body:has(.reader[open]){overflow:hidden}
 .check-row{gap:6px!important;min-height:30px!important}
 .check-row .exercise-check{min-width:90px;padding:7px 8px!important;font-size:12px!important}
 .check-row .feedback{font-size:12px!important;padding:5px 6px!important;line-height:1.2!important;flex-basis:130px}
-}</style></head>
+}</style><style>.audio-card .audio-text{display:none}.audio-card:has(audio[hidden]) .audio-text{display:flex}.audio-card audio{max-width:none;flex:1;margin:0;width:auto;min-width:0}.audio-card .audio-icon{flex:none}</style></head>
 <body>
 <a class="skip" href="#letters">К конвертам</a>
 <main class="scene">
@@ -265,7 +265,7 @@ html:has(.reader[open]),body:has(.reader[open]){overflow:hidden}
     </nav>
     <section id="panel-read" class="book-content" role="tabpanel" aria-labelledby="tab-read" tabindex="0">
       <div class="audio-card">
-        <div class="audio-icon" aria-hidden="true">♬</div><div class="audio-text"><b>Hören</b><span id="audio-note">Озвучка готовится</span></div>
+        <div class="audio-icon" aria-hidden="true">♬</div><div class="audio-text"><span id="audio-note" role="status"></span></div>
         <audio id="audio" controls preload="none" hidden aria-label="Аудио главы"></audio>
       </div>
       <div class="reading-window" id="reading-window"><div id="chapter-text" class="chapter-text" lang="de"></div></div>
@@ -348,7 +348,7 @@ function clickLetter(btn,n){
 function setupAudio(n){
   audioRequest++;
   els.audio.pause();els.audio.src=ASSETS["audio/01.mp3"];els.audio.hidden=false;
-  els.note.textContent="Глава в озвучке по ролям";els.audio.load();
+  els.note.textContent="";els.audio.load();
 }
 els.audio.addEventListener("error",()=>{els.audio.hidden=true;els.note.textContent="Озвучка готовится"});
 function openChapter(n){
