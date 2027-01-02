@@ -423,8 +423,8 @@ const DATA={"chapters": [{"n": 1, "title": "Der Brief", "paragraphs": ["In Münc
 const $ = id => document.getElementById(id);
 const els={letters:$("letters"),reader:$("reader"),preview:$("preview"),status:$("status"),availability:$("availability"),audio:$("audio"),note:$("audio-note"),bookTitle:$("chapter-title"),bookDate:$("chapter-date"),bookIndex:$("chapter-index"),text:$("chapter-text"),read:$("panel-read"),task:$("panel-task"),tabRead:$("tab-read"),tabTask:$("tab-task"),tabVocab:$("tab-vocab"),vocab:$("panel-vocab"),taskContent:$("task-content"),taskProgress:$("task-progress"),taskNumber:$("task-number"),taskBack:$("task-back"),taskNext:$("task-next"),saved:$("saved-progress")};
 let chapters=[],tasks=[],glossary=[],wordIndex=[],vocabPage=0,vocabAll=false,wordPopupKey="",current=null,currentTask=0,currentQuestion=0,readPage=0,readPages=[],postcardMode=false,lastReadSize="",tab="read",opening=false,preview=false,previousFocus=null,progress={},statusTimeout,audioRequest=0;
-try{progress=JSON.parse(localStorage.getItem("franz-januarpost-progress-v3")||"{}")||{}}catch{}
-function save(){try{localStorage.setItem("franz-januarpost-progress-v3",JSON.stringify(progress))}catch{}}
+try{const saved=JSON.parse(localStorage.getItem("franz-januarpost-progress-v3")||"{}")||{};for(const [n,p] of Object.entries(saved))if(p?.read)progress[n]={read:true,answers:{},complete:{},open:{},checked:{}}}catch{}
+function save(){try{localStorage.setItem("franz-januarpost-progress-v3",JSON.stringify(Object.fromEntries(Object.entries(progress).filter(([n,p])=>p.read).map(([n,p])=>[n,{read:true}]))))}catch{}}
 function info(message){els.status.textContent=message;clearTimeout(statusTimeout);statusTimeout=setTimeout(()=>{els.status.textContent=""},5500)}
 function record(n){return progress[n]||(progress[n]={read:false,answers:{},complete:{},open:{},checked:{}})}
 function dateLabel(n){return (n+1)+" января"}
